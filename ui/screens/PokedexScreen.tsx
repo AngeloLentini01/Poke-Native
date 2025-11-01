@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, FlatList, StyleSheet, ActivityIndicator } from 'react-native';
+import { View, Text, FlatList, StyleSheet, ActivityIndicator, TextInput } from 'react-native';
 import { useTheme } from '../theme/themeContext';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import AppBar from '../components/appBar';
@@ -14,6 +14,11 @@ export default function PokedexScreen() {
     const [pokemonList, setPokemonList] = useState<PokemonModel[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
+    const [searchQuery, setSearchQuery] = useState<string>('');
+
+    const filteredPokemonList = pokemonList.filter(p =>
+        p.name.toLowerCase().includes(searchQuery.toLowerCase())
+    );
 
     useEffect(() => {
         loadPokemon();
@@ -42,6 +47,16 @@ export default function PokedexScreen() {
             <View style={styles.container}>
                 <AppBar showBackButton title={Strings.pokedexScreenTitle} />
 
+                <View style={styles.searchContainer}>
+                    <TextInput
+                        style={[styles.searchInput, { backgroundColor: colors.tapBarInactive, color: colors.text }]}
+                        placeholder="Cerca Pokémon..."
+                        placeholderTextColor={colors.text + '99'}
+                        value={searchQuery}
+                        onChangeText={setSearchQuery}
+                    />
+                </View>
+
                 {loading ? (
                     <View style={styles.centerContainer}>
                         <ActivityIndicator size="large" color={colors.primary} />
@@ -57,7 +72,7 @@ export default function PokedexScreen() {
                     </View>
                 ) : (
                     <FlatList
-                        data={pokemonList}
+                        data={filteredPokemonList}
                         renderItem={renderPokemonItem}
                         keyExtractor={(item) => item.pokedexNumber.toString()}
                         contentContainerStyle={styles.listContainer}
@@ -76,6 +91,15 @@ const styles = StyleSheet.create({
         flex: 1,
         padding: 24,
         paddingBottom: 0,
+    },
+    searchContainer: {
+        marginVertical: 16,
+    },
+    searchInput: {
+        height: 40,
+        borderRadius: 12,
+        paddingHorizontal: 12,
+        fontSize: 16,
     },
     centerContainer: {
         flex: 1,
