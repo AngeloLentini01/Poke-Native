@@ -1,5 +1,3 @@
-import { SearchBar } from "react-native-screens";
-
 export const themeColors = {
     primary: '#FF0000',
     secondary: '#00FF00',

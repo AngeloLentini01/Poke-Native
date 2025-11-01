@@ -6,6 +6,7 @@ import { textStyles } from "../theme/textStyles";
 import { LinearGradient } from "expo-linear-gradient";
 import { PokemonTypeColors, PokemonTypes } from "../../domain/model/PokemonTypes";
 import { Ionicons } from '@expo/vector-icons';
+import { TypeCard } from './TypeCard';
 
 interface PokemonCardProps {
     pokemon: PokemonModel;
@@ -49,10 +50,13 @@ export default function PokemonCard({ pokemon }: PokemonCardProps) {
                         {pokemon.name}
                     </Text>
 
-                    {/* Tipo/Tipi first letter upper case */}
-                    <Text style={[textStyles.bodySmall, { color: colors.text, opacity: 0.8, marginTop: 4 }]}>
-                        {pokemon.type1.charAt(0).toUpperCase() + pokemon.type1.slice(1)}{pokemon.type2 && pokemon.type2 !== 'unknown' ? ` / ${pokemon.type2.charAt(0).toUpperCase() + pokemon.type2.slice(1)}` : ''}
-                    </Text>
+                    {/* Tipi con TypeCard */}
+                    <View style={styles.typesContainer}>
+                        <TypeCard type={pokemon.type1 as PokemonTypes} />
+                        {pokemon.type2 && pokemon.type2 !== 'unknown' && (
+                            <TypeCard type={pokemon.type2 as PokemonTypes} />
+                        )}
+                    </View>
 
                     {/* Peso e Altezza in row con icone */}
                     <View style={styles.statsContainer}>
@@ -129,5 +133,10 @@ const styles = StyleSheet.create({
     statItem: {
         flexDirection: 'row',
         alignItems: 'center',
+    },
+    typesContainer: {
+        flexDirection: 'row',
+        marginTop: 6,
+        gap: 8,
     },
 });
