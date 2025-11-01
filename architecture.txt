@@ -1,0 +1,35 @@
+PokéNative/
+├─ App.tsx                       # entry point → NavigationContainer
+├─ package.json
+├─ tsconfig.json
+├─ assets/                        # immagini, font, icone
+├─ domain/                        # logica di business / modelli / use case
+│    ├─ models/
+│    │    └─ Pokemon.ts
+│    └─ usecases/
+│         └─ GetPokemonList.ts
+├─ data/                          # API / repository / mapper
+│    ├─ api/
+│    │    └─ PokemonApi.ts
+│    ├─ repository/
+│    │    └─ PokemonRepository.ts
+│    └─ mappers/
+│         └─ PokemonMapper.ts
+├─ ui/                            # presentazione / screens / navigator / components
+│    ├─ navigation/
+│    │    ├─ MainTabNavigator.tsx       # Tab principale (Home / Profile)
+│    │    └─ HomeStackNavigator.tsx    # Stack interno dei 4 bottoni (Pokedex, Collezione, News, Nuzlocke)
+│    ├─ screens/
+│    │    ├─ HomeScreen.tsx
+│    │    ├─ ProfileScreen.tsx
+│    │    ├─ PokedexScreen.tsx
+│    │    ├─ CollezioneScreen.tsx
+│    │    ├─ NewsScreen.tsx
+│    │    ├─ NuzlockeScreen.tsx
+│    │    └─ PokemonDetailScreen.tsx
+│    └─ components/
+│         ├─ PokemonCard.tsx
+│         └─ Header.tsx
+├─ store/                         # opzionale: Redux / slice
+│    └─ pokemonSlice.ts
+└─ utils/                         # helper, costanti, stili globali
