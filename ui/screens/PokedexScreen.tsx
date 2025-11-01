@@ -49,9 +49,9 @@ export default function PokedexScreen() {
 
                 <View style={styles.searchContainer}>
                     <TextInput
-                        style={[styles.searchInput, { backgroundColor: colors.tapBarInactive, color: colors.text }]}
+                        style={[styles.searchInput, { backgroundColor: colors.SearchBar, color: colors.text }]}
                         placeholder="Cerca Pokémon..."
-                        placeholderTextColor={colors.text + '99'}
+                        placeholderTextColor={colors.text}
                         value={searchQuery}
                         onChangeText={setSearchQuery}
                     />

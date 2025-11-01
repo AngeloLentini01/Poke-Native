@@ -1,3 +1,5 @@
+import { SearchBar } from "react-native-screens";
+
 export const themeColors = {
     primary: '#FF0000',
     secondary: '#00FF00',
@@ -6,4 +8,5 @@ export const themeColors = {
     tapBarBackground: '#202020',
     tapBarActive: '#FFAA00',
     tapBarInactive: '#AAAAAA',
+    SearchBar: '#333333',
 };
