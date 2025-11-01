@@ -31,9 +31,7 @@ export default function HomeScreen() {
     return (
         <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: colors.background }}>
             <View style={{
-                flex: 1,
-                padding: 24,
-                paddingBottom: 120
+                padding: 24
             }}>
                 <AppBar />
                 <Text style={[

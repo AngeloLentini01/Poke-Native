@@ -1,0 +1,11 @@
+export interface PokemonModel {
+    pokedexNumber: number;   // ID
+    name: string;            // name
+    type1: string;           // primary type
+    type2?: string;          // secondary type (optional)
+    height: number;          // height in decimeters
+    weight: number;          // weight in hectograms
+    sprite2d: string;        // front_default 2D sprite
+    sprite3d?: string;       // other.home.front_default 3D sprite (optional)
+    description?: string;    // Pokédex description
+}

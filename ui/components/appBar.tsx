@@ -18,7 +18,7 @@ const AppBar = ({ showBackButton, title, rightButton }: AppBarProps) => {
     return (
         <View style={[styles.container, { backgroundColor: colors.background }]}>
             {showBackButton && (
-                <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
+                <TouchableOpacity onPress={navigation.goBack} style={styles.backButton}>
                     <Ionicons name="arrow-back" size={32} color={colors.text} />
                 </TouchableOpacity>
             )}
@@ -44,6 +44,12 @@ const styles = StyleSheet.create({
     },
     backButton: {
         position: 'absolute',
+        padding: 8,
+        zIndex: 20,
+        minWidth: 48,
+        minHeight: 48,
+        justifyContent: 'center',
+        alignItems: 'center',
     },
     title: {
         flex: 1,
