@@ -49,9 +49,9 @@ export default function PokemonCard({ pokemon }: PokemonCardProps) {
                         {pokemon.name}
                     </Text>
 
-                    {/* Tipo/Tipi */}
+                    {/* Tipo/Tipi first letter upper case */}
                     <Text style={[textStyles.bodySmall, { color: colors.text, opacity: 0.8, marginTop: 4 }]}>
-                        {pokemon.type1}{pokemon.type2 && pokemon.type2 !== 'unknown' ? ` / ${pokemon.type2}` : ''}
+                        {pokemon.type1.charAt(0).toUpperCase() + pokemon.type1.slice(1)}{pokemon.type2 && pokemon.type2 !== 'unknown' ? ` / ${pokemon.type2.charAt(0).toUpperCase() + pokemon.type2.slice(1)}` : ''}
                     </Text>
 
                     {/* Peso e Altezza in row con icone */}
