@@ -8,6 +8,7 @@ import { HomeStackParamList } from '../navigation/HomeStackNavigator';
 import { PokemonTypeColors, PokemonTypes } from '../../domain/model/PokemonTypes';
 import { PokemonModel } from '../../domain/model/Pokemon';
 import { textStyles } from '../theme/textStyles';
+import { TypeCard } from '../components/TypeCard';
 
 type PokemonDetailRouteProp = RouteProp<HomeStackParamList, 'PokemonDetail'>;
 
@@ -61,6 +62,14 @@ export default function PokemonDetailScreen() {
                             {pokemon.name.charAt(0).toUpperCase() + pokemon.name.slice(1)}
                         </Text>
                     </View>
+
+                    {/* Tipo del Pokemon */}
+                    <View style={styles.typesContainer}>
+                        <TypeCard type={pokemon.type1 as PokemonTypes} />
+                        {pokemon.type2 && pokemon.type2 !== 'unknown' && (
+                            <TypeCard type={pokemon.type2 as PokemonTypes} />
+                        )}
+                    </View>
                 </View>
             </View>
         </SafeAreaView>
@@ -102,5 +111,12 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         position: 'relative',
         marginTop: 24,
+    },
+    typesContainer: {
+        flexDirection: 'row',
+        marginTop: 32,
+        gap: 8,
+        alignItems: 'center',
+        justifyContent: 'center',
     },
 });

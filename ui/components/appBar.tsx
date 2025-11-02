@@ -16,17 +16,17 @@ const AppBar = ({ showBackButton, title, rightButton }: AppBarProps) => {
     const navigation = useNavigation();
 
     return (
-        <View style={[styles.container, { backgroundColor: colors.background }]}>
+        <View style={[styles.container, { backgroundColor: colors.transparent }]}>
             {showBackButton && (
                 <TouchableOpacity onPress={navigation.goBack} style={styles.backButton}>
-                    <Ionicons name="arrow-back" size={32} color={colors.text} style={{ zIndex: 10 }} />
+                    <Ionicons name="arrow-back" size={32} color={colors.text} />
                 </TouchableOpacity>
             )}
-            <Text style={[textStyles.hero, { color: colors.text, zIndex: 10 }, styles.title]}>
+            <Text style={[textStyles.hero, { color: colors.text }, styles.title]}>
                 {title || "PokéNative"}
             </Text>
             {rightButton && (
-                <View style={[styles.rightButton, { zIndex: 10 }]}>
+                <View style={styles.rightButton}>
                     {rightButton}
                 </View>
             )}
@@ -40,12 +40,12 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         position: 'relative',
-        zIndex: -1,
+        zIndex: 10,
     },
     backButton: {
         position: 'absolute',
         padding: 8,
-        zIndex: 10,
+        zIndex: 20,
         minWidth: 48,
         minHeight: 48,
         justifyContent: 'center',
@@ -54,12 +54,10 @@ const styles = StyleSheet.create({
     title: {
         flex: 1,
         textAlign: 'center',
-        zIndex: 10,
     },
     rightButton: {
         position: 'absolute',
         right: 0,
-        zIndex: 10,
     },
 });
 
