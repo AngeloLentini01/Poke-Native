@@ -8,4 +8,7 @@ export interface PokemonModel {
     sprite2d: string;        // front_default 2D sprite
     sprite3d?: string;       // other.home.front_default 3D sprite (optional)
     description?: string;    // Pokédex description
+
+    evolutionsPrev?: PokemonModel[];
+    evolutionsNext?: PokemonModel[];
 }
