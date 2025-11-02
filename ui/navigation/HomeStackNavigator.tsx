@@ -5,6 +5,8 @@ import PokedexScreen from "../screens/PokedexScreen";
 import CollectionScreen from "../screens/CollectionScreen";
 import NuzlockeScreen from "../screens/NuzlockeScreen";
 import NewsScreen from "../screens/NewsScreen";
+import PokemonDetailScreen from "../screens/PokemonDetailScreen";
+import { PokemonModel } from "../../domain/model/Pokemon";
 
 const Stack = createNativeStackNavigator();
 
@@ -14,6 +16,7 @@ export type HomeStackParamList = {
     Collection: undefined;
     Nuzlocke: undefined;
     News: undefined;
+    PokemonDetail: { pokemon: PokemonModel };
 };
 
 const HomeStackNavigator = () => {
@@ -24,6 +27,7 @@ const HomeStackNavigator = () => {
             <Stack.Screen name="Collection" component={CollectionScreen} />
             <Stack.Screen name="Nuzlocke" component={NuzlockeScreen} />
             <Stack.Screen name="News" component={NewsScreen} />
+            <Stack.Screen name="PokemonDetail" component={PokemonDetailScreen} />
         </Stack.Navigator>
     );
 };

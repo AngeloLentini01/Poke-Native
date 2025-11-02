@@ -22,25 +22,26 @@ export enum PokemonTypes {
 export interface TypeColorGradient {
     color: string;
     gradient: string[];
+    blurEffect: any;
 }
 
 export const PokemonTypeColors: Record<PokemonTypes, TypeColorGradient> = {
-    [PokemonTypes.Normal]: { color: "#A8A77A", gradient: ["#C6C6A7", "#A8A77A"] },
-    [PokemonTypes.Fire]: { color: "#EE8130", gradient: ["#FF9C54", "#EE8130"] },
-    [PokemonTypes.Water]: { color: "#6390F0", gradient: ["#77B6FF", "#6390F0"] },
-    [PokemonTypes.Electric]: { color: "#F7D02C", gradient: ["#FFF170", "#F7D02C"] },
-    [PokemonTypes.Grass]: { color: "#7AC74C", gradient: ["#98FB98", "#7AC74C"] },
-    [PokemonTypes.Ice]: { color: "#96D9D6", gradient: ["#B2F2F0", "#96D9D6"] },
-    [PokemonTypes.Fighting]: { color: "#C22E28", gradient: ["#E04B49", "#C22E28"] },
-    [PokemonTypes.Poison]: { color: "#A33EA1", gradient: ["#C081C9", "#A33EA1"] },
-    [PokemonTypes.Ground]: { color: "#E2BF65", gradient: ["#F0D9A5", "#E2BF65"] },
-    [PokemonTypes.Flying]: { color: "#A98FF3", gradient: ["#C0B7F8", "#A98FF3"] },
-    [PokemonTypes.Psychic]: { color: "#F95587", gradient: ["#FF90B0", "#F95587"] },
-    [PokemonTypes.Bug]: { color: "#A6B91A", gradient: ["#C6D16A", "#A6B91A"] },
-    [PokemonTypes.Rock]: { color: "#B6A136", gradient: ["#D5C67A", "#B6A136"] },
-    [PokemonTypes.Ghost]: { color: "#735797", gradient: ["#A292BC", "#735797"] },
-    [PokemonTypes.Dragon]: { color: "#6F35FC", gradient: ["#A27DFA", "#6F35FC"] },
-    [PokemonTypes.Dark]: { color: "#705746", gradient: ["#9C8576", "#705746"] },
-    [PokemonTypes.Steel]: { color: "#B7B7CE", gradient: ["#D1D1E0", "#B7B7CE"] },
-    [PokemonTypes.Fairy]: { color: "#D685AD", gradient: ["#F1A7C1", "#D685AD"] },
+    [PokemonTypes.Normal]: { color: "#A8A77A", gradient: ["#B8B78A", "#989770"], blurEffect: require("../../assets/effects/blur/normal-blur.png") },
+    [PokemonTypes.Fire]: { color: "#EE8130", gradient: ["#F89540", "#DE7120"], blurEffect: require("../../assets/effects/blur/fire-blur.png") },
+    [PokemonTypes.Water]: { color: "#6390F0", gradient: ["#7BA0F5", "#5380E0"], blurEffect: require("../../assets/effects/blur/water-blur.png") },
+    [PokemonTypes.Electric]: { color: "#F7D02C", gradient: ["#F0C040", "#D6B01C"], blurEffect: require("../../assets/effects/blur/electric-blur.png") },
+    [PokemonTypes.Grass]: { color: "#7AC74C", gradient: ["#85D157", "#6AB73C"], blurEffect: require("../../assets/effects/blur/grass-blur.png") },
+    [PokemonTypes.Ice]: { color: "#96D9D6", gradient: ["#A5E0DD", "#86C9C6"], blurEffect: require("../../assets/effects/blur/ice-blur.png") },
+    [PokemonTypes.Fighting]: { color: "#C22E28", gradient: ["#D43E38", "#B21E18"], blurEffect: require("../../assets/effects/blur/fightling-blur.png") },
+    [PokemonTypes.Poison]: { color: "#A33EA1", gradient: ["#B84FB1", "#932E91"], blurEffect: require("../../assets/effects/blur/poison-blur.png") },
+    [PokemonTypes.Ground]: { color: "#E2BF65", gradient: ["#E8C975", "#D2AF55"], blurEffect: require("../../assets/effects/blur/ground-blur.png") },
+    [PokemonTypes.Flying]: { color: "#A98FF3", gradient: ["#B59FF8", "#997FE3"], blurEffect: require("../../assets/effects/blur/flying-blur.png") },
+    [PokemonTypes.Psychic]: { color: "#F95587", gradient: ["#FA6597", "#E94577"], blurEffect: require("../../assets/effects/blur/psychic-blur.png") },
+    [PokemonTypes.Bug]: { color: "#A6B91A", gradient: ["#B5C92A", "#96A90A"], blurEffect: require("../../assets/effects/blur/bug-blur.png") },
+    [PokemonTypes.Rock]: { color: "#B6A136", gradient: ["#C5B146", "#A69126"], blurEffect: require("../../assets/effects/blur/rock-blur.png") },
+    [PokemonTypes.Ghost]: { color: "#735797", gradient: ["#8367A7", "#634787"], blurEffect: require("../../assets/effects/blur/normal-blur.png") },
+    [PokemonTypes.Dragon]: { color: "#6F35FC", gradient: ["#7F45FC", "#5F25EC"], blurEffect: require("../../assets/effects/blur/dragon-blur.png") },
+    [PokemonTypes.Dark]: { color: "#705746", gradient: ["#806756", "#604736"], blurEffect: require("../../assets/effects/blur/dark-blur.png") },
+    [PokemonTypes.Steel]: { color: "#B7B7CE", gradient: ["#C2C2D4", "#A7A7BE"], blurEffect: require("../../assets/effects/blur/steel-blur.png") },
+    [PokemonTypes.Fairy]: { color: "#D685AD", gradient: ["#DD95BD", "#C6759D"], blurEffect: require("../../assets/effects/blur/fairy-blur.png") },
 };

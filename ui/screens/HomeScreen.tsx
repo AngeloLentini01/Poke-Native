@@ -21,11 +21,13 @@ export default function HomeScreen() {
         'News': require('../../assets/icons/ic_news.png'),
     };
 
+    type HomeScreens = 'Pokedex' | 'Collection' | 'Nuzlocke' | 'News';
+
     const buttons = [
-        { title: Strings.pokedexScreenTitle, screen: 'Pokedex', type: 'Pokedex' as const },
-        { title: Strings.collectionScreenTitle, screen: 'Collection', type: 'Collection' as const },
-        { title: Strings.nuzlockeScreenTitle, screen: 'Nuzlocke', type: 'Nuzlocke' as const },
-        { title: Strings.newsScreenTitle, screen: 'News', type: 'News' as const },
+        { title: Strings.pokedexScreenTitle, screen: 'Pokedex' as HomeScreens, type: 'Pokedex' as const },
+        { title: Strings.collectionScreenTitle, screen: 'Collection' as HomeScreens, type: 'Collection' as const },
+        { title: Strings.nuzlockeScreenTitle, screen: 'Nuzlocke' as HomeScreens, type: 'Nuzlocke' as const },
+        { title: Strings.newsScreenTitle, screen: 'News' as HomeScreens, type: 'News' as const },
     ];
 
     return (
@@ -56,7 +58,7 @@ export default function HomeScreen() {
                             icon={buttonIcons[button.screen as keyof typeof buttonIcons]}
                             shadow={require('../../assets/icons/ic_shadow.png')}
                             buttonType={button.type}
-                            onPress={() => navigation.navigate(button.screen as keyof HomeStackParamList)}
+                            onPress={() => navigation.navigate(button.screen)}
                         />
                     ))}
                 </View>

@@ -1,5 +1,5 @@
 import React from "react";
-import { View, Text, Image, StyleSheet } from "react-native";
+import { View, Text, Image, StyleSheet, TouchableOpacity } from "react-native";
 import { PokemonModel } from "../../domain/model/Pokemon";
 import { useTheme } from "../theme/themeContext";
 import { textStyles } from "../theme/textStyles";
@@ -7,82 +7,94 @@ import { LinearGradient } from "expo-linear-gradient";
 import { PokemonTypeColors, PokemonTypes } from "../../domain/model/PokemonTypes";
 import { Ionicons } from '@expo/vector-icons';
 import { TypeCard } from './TypeCard';
+import { useNavigation } from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { HomeStackParamList } from '../navigation/HomeStackNavigator';
 
 interface PokemonCardProps {
     pokemon: PokemonModel;
 }
 
+type NavigationProp = NativeStackNavigationProp<HomeStackParamList, 'Pokedex'>;
+
 export default function PokemonCard({ pokemon }: PokemonCardProps) {
     const { colors } = useTheme();
+    const navigation = useNavigation<NavigationProp>();
 
     // Usa il tipo principale del Pokemon per il gradiente
     const pokemonTypeColor = PokemonTypeColors[pokemon.type1 as PokemonTypes]?.color || PokemonTypeColors[PokemonTypes.Normal].color;
     const gradientColors: [string, string] = ['#050B1B', pokemonTypeColor];
 
+    const handlePress = () => {
+        navigation.navigate('PokemonDetail', { pokemon });
+    };
+
     return (
-        <LinearGradient
-            colors={gradientColors}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 0 }}
-            style={styles.card}
-        >
-            {/* Background PNG con 10% opacità */}
-            <Image
-                source={require('../../assets/images/pokedex-card-background.png')}
-                style={styles.backgroundImage}
-                resizeMode="cover"
-            />
+        <TouchableOpacity onPress={handlePress} activeOpacity={0.8}>
+            <LinearGradient
+                colors={gradientColors}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 1 }}
+                style={styles.card}
+            >
+                {/* Background PNG con 10% opacità */}
+                <Image
+                    source={require('../../assets/images/pokedex-card-background.png')}
+                    style={styles.backgroundImage}
+                    resizeMode="cover"
+                />
 
-            <View style={styles.cardContent}>
-                {/* Sprite a sinistra */}
-                <View style={styles.pokemonImageContainer}>
-                    <Image
-                        source={{ uri: pokemon.sprite2d }}
-                        style={styles.pokemonImage}
-                        resizeMode="contain"
-                    />
-                </View>
-
-                {/* Informazioni al centro */}
-                <View style={styles.pokemonInfo}>
-                    {/* Nome Pokémon con buttonText style */}
-                    <Text style={[textStyles.buttonText, { color: colors.text, textTransform: 'capitalize' }]}>
-                        {pokemon.name}
-                    </Text>
-
-                    {/* Tipi con TypeCard */}
-                    <View style={styles.typesContainer}>
-                        <TypeCard type={pokemon.type1 as PokemonTypes} />
-                        {pokemon.type2 && pokemon.type2 !== 'unknown' && (
-                            <TypeCard type={pokemon.type2 as PokemonTypes} />
-                        )}
+                <View style={styles.cardContent}>
+                    {/* Sprite a sinistra */}
+                    <View style={styles.pokemonImageContainer}>
+                        <Image
+                            source={{ uri: pokemon.sprite2d }}
+                            style={styles.pokemonImage}
+                            resizeMode="contain"
+                        />
                     </View>
 
-                    {/* Peso e Altezza in row con icone */}
-                    <View style={styles.statsContainer}>
-                        <View style={styles.statItem}>
-                            <Ionicons name="resize-outline" size={14} color={colors.text} style={{ opacity: 0.7 }} />
-                            <Text style={[textStyles.microtext, { color: colors.text, opacity: 0.7, marginLeft: 4 }]}>
-                                {(pokemon.height / 10).toFixed(1)} m
-                            </Text>
+                    {/* Informazioni al centro */}
+                    <View style={styles.pokemonInfo}>
+                        {/* Nome Pokémon con buttonText style */}
+                        <Text style={[textStyles.buttonText, { color: colors.text, textTransform: 'capitalize' }]}>
+                            {pokemon.name}
+                        </Text>
+
+                        {/* Tipi con TypeCard */}
+                        <View style={styles.typesContainer}>
+                            <TypeCard type={pokemon.type1 as PokemonTypes} />
+                            {pokemon.type2 && pokemon.type2 !== 'unknown' && (
+                                <TypeCard type={pokemon.type2 as PokemonTypes} />
+                            )}
                         </View>
-                        <View style={[styles.statItem, { marginLeft: 12 }]}>
-                            <Ionicons name="scale-outline" size={14} color={colors.text} style={{ opacity: 0.7 }} />
-                            <Text style={[textStyles.microtext, { color: colors.text, opacity: 0.7, marginLeft: 4 }]}>
-                                {(pokemon.weight / 10).toFixed(1)} kg
-                            </Text>
+
+                        {/* Peso e Altezza in row con icone */}
+                        <View style={styles.statsContainer}>
+                            <View style={styles.statItem}>
+                                <Ionicons name="resize-outline" size={14} color={colors.text} style={{ opacity: 0.7 }} />
+                                <Text style={[textStyles.microtext, { color: colors.text, opacity: 0.7, marginLeft: 4 }]}>
+                                    {(pokemon.height / 10).toFixed(1)} m
+                                </Text>
+                            </View>
+                            <View style={[styles.statItem, { marginLeft: 12 }]}>
+                                <Ionicons name="scale-outline" size={14} color={colors.text} style={{ opacity: 0.7 }} />
+                                <Text style={[textStyles.microtext, { color: colors.text, opacity: 0.7, marginLeft: 4 }]}>
+                                    {(pokemon.weight / 10).toFixed(1)} kg
+                                </Text>
+                            </View>
                         </View>
                     </View>
-                </View>
 
-                {/* Numero Pokédex in alto a destra */}
-                <View style={styles.pokedexNumberContainer}>
-                    <Text style={[textStyles.h3, { color: colors.text, opacity: 0.9 }]}>
-                        #{pokemon.pokedexNumber.toString().padStart(3, '0')}
-                    </Text>
+                    {/* Numero Pokédex in alto a destra */}
+                    <View style={styles.pokedexNumberContainer}>
+                        <Text style={[textStyles.h3, { color: colors.text, opacity: 0.9 }]}>
+                            #{pokemon.pokedexNumber.toString().padStart(3, '0')}
+                        </Text>
+                    </View>
                 </View>
-            </View>
-        </LinearGradient>
+            </LinearGradient>
+        </TouchableOpacity>
     );
 }
 
