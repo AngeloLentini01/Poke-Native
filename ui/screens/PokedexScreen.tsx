@@ -28,7 +28,7 @@ export default function PokedexScreen() {
         try {
             setLoading(true);
             setError(null);
-            const pokemon = await fetchPokemonList(1025, 0);
+            const pokemon = await fetchPokemonList(9, 0);
             setPokemonList(pokemon);
         } catch (err) {
             setError('Errore nel caricamento dei Pokémon');

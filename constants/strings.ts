@@ -4,7 +4,22 @@ export const Strings = {
     nuzlockeScreenTitle: 'Nuzlocke',
     pokedexScreenTitle: 'Pokedex',
     collectionScreenTitle: 'Collection',
+    evolution: 'Evolution',
     home: {
         welcomeMessage: 'Let’s see what Pokémon you’ll meet today.',
+    },
+    details: {
+        detailsTab: {
+            title: 'Details',
+            description: 'Description',
+        },
+        statsTab: {
+            title: 'Stats',
+            description: 'Statistics',
+        },
+        movesTab: {
+            title: 'Moves',
+            description: 'Move Set',
+        },
     }
 };

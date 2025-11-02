@@ -22,7 +22,7 @@ export const fetchPokemonById = async (id: number): Promise<PokemonModel> => {
         const descriptionEntry = speciesData.flavor_text_entries.find(
             (entry: any) => entry.language.name === "en"
         );
-        const description = descriptionEntry ? descriptionEntry.flavor_text.replace(/\f/g, " ") : "";
+        const description = descriptionEntry ? descriptionEntry.flavor_text.replace(/[\f\n\r]/g, " ") : "";
 
         return {
             pokedexNumber: pokemonData.id,
