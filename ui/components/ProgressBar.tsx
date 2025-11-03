@@ -1,5 +1,6 @@
 import React from "react";
 import { View, Text, StyleSheet } from "react-native";
+import { LinearGradient } from 'expo-linear-gradient';
 import { textStyles } from "../theme/textStyles";
 import { useTheme } from "../theme/themeContext";
 
@@ -7,14 +8,14 @@ interface StatProgressProps {
     label: string;
     value: number;
     maxValue?: number;
-    barColor?: string;
+    gradientColors?: [string, string, ...string[]];
 }
 
 const StatProgress: React.FC<StatProgressProps> = ({
     label,
     value,
     maxValue = 255,
-    barColor = "#af6a4cff",
+    gradientColors = ["#af6a4c", "#d4956f"] as [string, string],
 }) => {
     const { colors } = useTheme();
     const progress = Math.min(value / maxValue, 1);
@@ -24,7 +25,12 @@ const StatProgress: React.FC<StatProgressProps> = ({
             <Text style={[textStyles.h3, { color: colors.text }, styles.label]}>{label}</Text>
             <Text style={[styles.value, { color: colors.text }]}>{value}</Text>
             <View style={[styles.barBackground, { backgroundColor: colors.SearchBar }]}>
-                <View style={[styles.barFill, { flex: progress, backgroundColor: barColor }]} />
+                <LinearGradient
+                    colors={gradientColors}
+                    start={{ x: 0, y: 0 }}
+                    end={{ x: 1, y: 0 }}
+                    style={[styles.barFill, { flex: progress }]}
+                />
                 <View style={{ flex: 1 - progress }} />
             </View>
         </View>

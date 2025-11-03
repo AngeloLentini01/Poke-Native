@@ -12,13 +12,14 @@ interface StatsFragmentProps {
 export default function StatsFragment({ pokemon }: StatsFragmentProps) {
     const { colors } = useTheme();
 
-    // Ottieni il colore del primo tipo del Pokemon
-    const getPrimaryTypeColor = (): string => {
+    // Ottieni il gradiente del primo tipo del Pokemon
+    const getPrimaryTypeGradient = (): [string, string] => {
         const type1 = pokemon.type1 as PokemonTypes;
-        return PokemonTypeColors[type1]?.color || "#AF6A4C";
+        const typeColors = PokemonTypeColors[type1];
+        return typeColors?.gradient as [string, string] || ["#AF6A4C", "#D4956F"];
     };
 
-    const primaryTypeColor = getPrimaryTypeColor();
+    const primaryTypeGradient = getPrimaryTypeGradient();
 
     return (
         <View style={{
@@ -27,12 +28,12 @@ export default function StatsFragment({ pokemon }: StatsFragmentProps) {
             paddingVertical: 16,
             paddingHorizontal: 8
         }}>
-            <StatProgress label="HP" value={pokemon.stats.hp} barColor={primaryTypeColor} />
-            <StatProgress label="Attack" value={pokemon.stats.attack} barColor={primaryTypeColor} />
-            <StatProgress label="Defense" value={pokemon.stats.defense} barColor={primaryTypeColor} />
-            <StatProgress label="Sp. Atk" value={pokemon.stats.specialAttack} barColor={primaryTypeColor} />
-            <StatProgress label="Sp. Def" value={pokemon.stats.specialDefense} barColor={primaryTypeColor} />
-            <StatProgress label="Speed" value={pokemon.stats.speed} barColor={primaryTypeColor} />
+            <StatProgress label="HP" value={pokemon.stats.hp} gradientColors={primaryTypeGradient} />
+            <StatProgress label="Attack" value={pokemon.stats.attack} gradientColors={primaryTypeGradient} />
+            <StatProgress label="Defense" value={pokemon.stats.defense} gradientColors={primaryTypeGradient} />
+            <StatProgress label="Sp. Atk" value={pokemon.stats.specialAttack} gradientColors={primaryTypeGradient} />
+            <StatProgress label="Sp. Def" value={pokemon.stats.specialDefense} gradientColors={primaryTypeGradient} />
+            <StatProgress label="Speed" value={pokemon.stats.speed} gradientColors={primaryTypeGradient} />
         </View>
     );
 }

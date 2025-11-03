@@ -59,6 +59,12 @@ export default function DetailFragment({ pokemon }: DetailFragmentProps) {
                 {pokemon.description}
             </Text>
 
+            <Text style={[textStyles.h2, { color: colors.text, marginBottom: 16 }]}>{Strings.abilities}</Text>
+
+            <Text style={[textStyles.bodySmall, { color: colors.text, padding: 8, paddingBottom: 16 }]}>
+                {pokemon.abilities.map(ability => ability.charAt(0).toUpperCase() + ability.slice(1)).join(", ")}
+            </Text>
+
             <Text style={[textStyles.h2, { color: colors.text, marginBottom: 16 }]}>{Strings.evolution}</Text>
 
             {loading ? (

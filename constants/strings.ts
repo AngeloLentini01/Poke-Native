@@ -5,6 +5,7 @@ export const Strings = {
     pokedexScreenTitle: 'Pokedex',
     collectionScreenTitle: 'Collection',
     evolution: 'Evolution',
+    abilities: 'Abilities',
     home: {
         welcomeMessage: 'Let’s see what Pokémon you’ll meet today.',
     },

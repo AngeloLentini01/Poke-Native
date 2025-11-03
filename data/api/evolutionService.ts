@@ -3,12 +3,12 @@ import { fetchPokemonById } from './pokemonService';
 import axiosInstance from './axiosInstance';
 
 export const fetchEvolutionLine = async (pokemonName: string): Promise<{ previous: PokemonModel[]; next: PokemonModel[] }> => {
-    // 1️⃣ Ottieni species per evolution chain
+    // Ottieni species per evolution chain
     const speciesRes = await axiosInstance.get(`pokemon-species/${pokemonName.toLowerCase()}`);
     const speciesData = speciesRes.data;
     const evolutionUrl = speciesData.evolution_chain.url;
 
-    // 2️⃣ Ottieni evolution chain
+    // Ottieni evolution chain
     const evoRes = await axiosInstance.get(evolutionUrl);
     const evoData = evoRes.data;
 

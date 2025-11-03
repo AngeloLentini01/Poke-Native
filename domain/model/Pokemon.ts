@@ -3,6 +3,7 @@ export interface PokemonModel {
     name: string;            // name
     type1: string;           // primary type
     type2?: string;          // secondary type (optional)
+    abilities: string[];     // abilities
     height: number;          // height in decimeters
     weight: number;          // weight in hectograms
     sprite2d: string;        // front_default 2D sprite
@@ -20,4 +21,9 @@ export interface PokemonModel {
         specialDefense: number;
         speed: number;
     };
+
+    moves?: {
+        name: string;
+        url: string;
+    }[];
 }

@@ -28,7 +28,7 @@ export default function PokedexScreen() {
         try {
             setLoading(true);
             setError(null);
-            const pokemon = await fetchPokemonList(9, 0);
+            const pokemon = await fetchPokemonList(1025, 0);
             setPokemonList(pokemon);
         } catch (err) {
             setError('Errore nel caricamento dei Pokémon');
@@ -61,7 +61,7 @@ export default function PokedexScreen() {
                     <View style={styles.centerContainer}>
                         <ActivityIndicator size="large" color={colors.primary} />
                         <Text style={[textStyles.bodySmall, { color: colors.text, marginTop: 16 }]}>
-                            Caricamento Pokédex...
+                            Loading Pokédex...
                         </Text>
                     </View>
                 ) : error ? (
@@ -79,6 +79,8 @@ export default function PokedexScreen() {
                         showsVerticalScrollIndicator={false}
                         removeClippedSubviews
                         updateCellsBatchingPeriod={50}
+                        initialNumToRender={10}
+                        maxToRenderPerBatch={10}
                     />
                 )}
             </View>
