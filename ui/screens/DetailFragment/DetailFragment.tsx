@@ -54,12 +54,12 @@ export default function DetailFragment({ pokemon }: DetailFragmentProps) {
 
     return (
         <ScrollView style={{ flex: 1, backgroundColor: colors.background, paddingTop: 16 }}>
-            <Text style={[textStyles.h2, { color: colors.text }]}>Description</Text>
+            <Text style={[textStyles.h2, { color: colors.text }]}>{Strings.details.detailsTab.description}</Text>
             <Text style={[textStyles.bodySmall, { color: colors.text, padding: 8, paddingBottom: 16 }]}>
                 {pokemon.description}
             </Text>
 
-            <Text style={[textStyles.h2, { color: colors.text, marginBottom: 16 }]}>Evolution Line</Text>
+            <Text style={[textStyles.h2, { color: colors.text, marginBottom: 16 }]}>{Strings.evolution}</Text>
 
             {loading ? (
                 <View style={{ alignItems: 'center', padding: 20 }}>

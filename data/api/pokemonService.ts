@@ -34,6 +34,14 @@ export const fetchPokemonById = async (id: number): Promise<PokemonModel> => {
             sprite2d: pokemonData.sprites.front_default,
             sprite3d: pokemonData.sprites.other?.home?.front_default,
             description,
+            stats: {
+                hp: pokemonData.stats.find((s: any) => s.stat.name === "hp")?.base_stat || 0,
+                attack: pokemonData.stats.find((s: any) => s.stat.name === "attack")?.base_stat || 0,
+                defense: pokemonData.stats.find((s: any) => s.stat.name === "defense")?.base_stat || 0,
+                specialAttack: pokemonData.stats.find((s: any) => s.stat.name === "special-attack")?.base_stat || 0,
+                specialDefense: pokemonData.stats.find((s: any) => s.stat.name === "special-defense")?.base_stat || 0,
+                speed: pokemonData.stats.find((s: any) => s.stat.name === "speed")?.base_stat || 0,
+            },
         };
     } catch (error) {
         console.error("Error fetching Pokémon data:", error);
