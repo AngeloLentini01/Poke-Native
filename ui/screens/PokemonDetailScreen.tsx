@@ -51,82 +51,75 @@ export default function PokemonDetailScreen() {
         <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: colors.background }}>
             <View style={styles.container}>
                 <AppBar showBackButton title={pokemonTitle} />
+                <View style={styles.content}>
+                    {/* Immagine 3D del Pokemon */}
+                    <View style={styles.pokemonImageContainer}>
+                        {/* Effetto blur dietro l'immagine */}
+                        <Image
+                            source={blurEffect}
+                            style={styles.blurEffect}
+                            resizeMode="contain"
+                        />
 
-                <ScrollView
-                    style={styles.scrollView}
-                    contentContainerStyle={styles.scrollContent}
-                    showsVerticalScrollIndicator={false}
-                >
-                    <View style={styles.content}>
                         {/* Immagine 3D del Pokemon */}
-                        <View style={styles.pokemonImageContainer}>
-                            {/* Effetto blur dietro l'immagine */}
-                            <Image
-                                source={blurEffect}
-                                style={styles.blurEffect}
-                                resizeMode="contain"
-                            />
-
-                            {/* Immagine 3D del Pokemon */}
-                            <Image
-                                source={{ uri: pokemon.sprite3d || pokemon.sprite2d }}
-                                style={styles.pokemonImage}
-                                resizeMode="contain"
-                            />
-                        </View>
-
-                        {/* Nome del Pokemon */}
-                        <View style={styles.nameContainer}>
-                            <Text style={[textStyles.h1, {
-                                color: colors.text,
-                                fontSize: 64,
-                                position: 'absolute',
-                                alignSelf: 'center',
-                                opacity: 0.1,
-                                top: -50,
-                                width: '200%',
-                                textAlign: 'center',
-                            }]}>
-                                {pokemon.name.charAt(0).toUpperCase() + pokemon.name.slice(1)}
-                            </Text>
-                            <Text style={[textStyles.h1, { color: colors.text, position: 'absolute', alignSelf: 'center' }]}>
-                                {pokemon.name.charAt(0).toUpperCase() + pokemon.name.slice(1)}
-                            </Text>
-                        </View>
-
-                        {/* Tipo del Pokemon */}
-                        <View style={styles.typesContainer}>
-                            <TypeCard type={pokemon.type1 as PokemonTypes} />
-                            {pokemon.type2 && pokemon.type2 !== 'unknown' && (
-                                <TypeCard type={pokemon.type2 as PokemonTypes} />
-                            )}
-                        </View>
+                        <Image
+                            source={{ uri: pokemon.sprite3d || pokemon.sprite2d }}
+                            style={styles.pokemonImage}
+                            resizeMode="contain"
+                        />
                     </View>
 
-                    <TabView style={styles.tabView}
-                        navigationState={{ index, routes }}
-                        renderScene={renderScene}
-                        onIndexChange={setIndex}
-                        initialLayout={{ width: layout.width }}
-                        renderTabBar={props => (
-                            <TabBar
-                                {...props}
-                                style={{
-                                    backgroundColor: colors.background,
-                                    elevation: 0,
-                                    shadowOpacity: 0,
-                                }}
-                                indicatorStyle={{
-                                    backgroundColor: colors.text,
-                                    height: 3,
-                                }}
-                                tabStyle={{
-                                    minHeight: 48,
-                                }}
-                            />
+                    {/* Nome del Pokemon */}
+                    <View style={styles.nameContainer}>
+                        <Text style={[textStyles.h1, {
+                            color: colors.text,
+                            fontSize: 64,
+                            position: 'absolute',
+                            alignSelf: 'center',
+                            opacity: 0.1,
+                            top: -50,
+                            width: '200%',
+                            textAlign: 'center',
+                        }]}>
+                            {pokemon.name.charAt(0).toUpperCase() + pokemon.name.slice(1)}
+                        </Text>
+                        <Text style={[textStyles.h1, { color: colors.text, position: 'absolute', alignSelf: 'center' }]}>
+                            {pokemon.name.charAt(0).toUpperCase() + pokemon.name.slice(1)}
+                        </Text>
+                    </View>
+
+                    {/* Tipo del Pokemon */}
+                    <View style={styles.typesContainer}>
+                        <TypeCard type={pokemon.type1 as PokemonTypes} />
+                        {pokemon.type2 && pokemon.type2 !== 'unknown' && (
+                            <TypeCard type={pokemon.type2 as PokemonTypes} />
                         )}
-                    />
-                </ScrollView>
+                    </View>
+                </View>
+
+                <TabView style={styles.tabView}
+                    navigationState={{ index, routes }}
+                    renderScene={renderScene}
+                    onIndexChange={setIndex}
+                    initialLayout={{ width: layout.width }}
+                    renderTabBar={props => (
+                        <TabBar
+                            {...props}
+                            style={{
+                                backgroundColor: colors.background,
+                                elevation: 0,
+                                shadowOpacity: 0,
+                            }}
+                            indicatorStyle={{
+                                backgroundColor: colors.text,
+                                height: 3,
+                            }}
+                            tabStyle={{
+                                minHeight: 48,
+                            }}
+                        />
+                    )}
+                />
             </View>
         </SafeAreaView>
     );
@@ -137,12 +130,6 @@ const styles = StyleSheet.create({
         flex: 1,
         padding: 24,
         paddingBottom: 0,
-    },
-    scrollView: {
-        flex: 1,
-    },
-    scrollContent: {
-        flexGrow: 1,
     },
     content: {
         alignItems: 'center',

@@ -4,6 +4,7 @@ import MainTabNavigator from './ui/navigation/MainTabNavigator';
 import { ThemeProvider } from './ui/theme/themeContext';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useFonts, Poppins_400Regular, Poppins_500Medium, Poppins_700Bold } from '@expo-google-fonts/poppins';
+import { AuthProvider } from './auth/AuthContext';
 
 export default function App() {
 
@@ -18,12 +19,14 @@ export default function App() {
   }
 
   return (
-    <ThemeProvider>
-      <SafeAreaProvider>
-        <NavigationContainer>
-          <MainTabNavigator />
-        </NavigationContainer>
-      </SafeAreaProvider>
-    </ThemeProvider>
+    <AuthProvider>
+      <ThemeProvider>
+        <SafeAreaProvider>
+          <NavigationContainer>
+            <MainTabNavigator />
+          </NavigationContainer>
+        </SafeAreaProvider>
+      </ThemeProvider>
+    </AuthProvider>
   );
 }
